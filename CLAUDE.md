@@ -94,8 +94,9 @@ assumed — see gotchas).
 ## Current status
 
 README.md's **Scope** section is the source of truth for ported vs. deferred — keep it in sync.
+Open to-dos: [TODO.md](TODO.md).
 Done and verified (idempotent + Inspec-covered, both Mint and Fedora): `base`, `git`, `ssh`,
-`bashrc`, `starship`, `go`, `rust`, `vscode` (editor, extensions, config files - PowerShell/.NET
+`bashrc`, `starship`, `go` (+ golangci-lint), `rust`, `vscode` (editor, extensions, config files - PowerShell/.NET
 SDK deliberately excluded, see `pyinfra/modules/vscode.py`'s docstring for the Fedora/Microsoft
 dotnet-sdk-8.0 package name collision that made it too risky for this pass), `python_venv`
 (`~/python3-venv/*`, data-driven `VENVS` dict in `pyinfra/modules/python_venv.py` - ported all

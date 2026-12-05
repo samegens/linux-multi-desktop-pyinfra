@@ -45,7 +45,7 @@ pyinfra deploy that automates my Linux desktop setup and configuration, targetin
 
 This is a rebuild from scratch using fedora-desktop as starting point/inspiration.
 Ported so far: base packages,
-git, SSH, bashrc/dotfiles, starship, Go, Rust, VS Code (editor, extensions, config files), Python
+git, SSH, bashrc/dotfiles, starship, Go (+ golangci-lint), Rust, VS Code (editor, extensions, config files), Python
 venvs (`~/python3-venv/*`, incl. this repo's own `pyinfra-latest`), Cinc Auditor, Docker (Engine +
 Compose plugin, from Docker's own apt/dnf repo), k3s, Firefox non-free codecs (Fedora only), Double
 Commander, Ghostty, Workrave, .NET SDK + PowerShell, Claude Code (incl. `~/.claude/settings.json` + `CLAUDE.md`), JetBrainsMono Nerd Font,

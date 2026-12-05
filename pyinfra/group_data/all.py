@@ -9,7 +9,8 @@ git_user_email = "sebastiaan@blauwe-lucht.nl"
 hostname: str | None = None
 
 starship_version = "v1.23.0"
-go_version = "1.26.3"
+go_version = "1.27.4"
+golangci_lint_version = "2.15.0"
 
 cinc_auditor_version = "7.1.7"
 

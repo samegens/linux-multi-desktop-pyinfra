@@ -392,7 +392,21 @@ control "go is installed and working" do
     it { should be_executable }
   end
   describe command('/usr/local/go/bin/go version') do
-    its('stdout') { should match /^go version/ }
+    its('stdout') { should match /^go version go1\.27\.4 / }
+    its('exit_status') { should eq 0 }
+  end
+end
+
+control "golangci-lint is installed and working" do
+  tag :tools
+  describe file('/usr/local/bin/golangci-lint') do
+    it { should exist }
+    it { should be_executable }
+    it { should be_symlink }
+    its('link_path') { should match %r{^/opt/golangci-lint-} }
+  end
+  describe command('golangci-lint version') do
+    its('stdout') { should match /has version 2\.15\.0 / }
     its('exit_status') { should eq 0 }
   end
 end
