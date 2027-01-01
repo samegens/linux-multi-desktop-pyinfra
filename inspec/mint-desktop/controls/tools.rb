@@ -516,7 +516,7 @@ control "keepassxc is installed and working" do
   # keepassxc-cli is its companion CLI tool and safe to invoke the same way balenaEtcher's
   # control checks file presence instead of running the GUI binary.
   describe command('keepassxc-cli --version') do
-    its('stdout') { should match /^\d+\.\d+\.\d+/ }
+    its('stdout') { should match /^(keepassxc-cli )?\d+\.\d+\.\d+/ }
     its('exit_status') { should eq 0 }
   end
 end
