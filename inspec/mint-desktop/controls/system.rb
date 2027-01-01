@@ -281,12 +281,6 @@ ssh_checks = [
   'liteserver',
 # broken, fix later  'backup_server',
   'thuis',
-  # LAN-only, unlike the entries above - only passes when run from inside the home network,
-  # and only once all three of framework16/dell_laptop/raaf have actually been deployed
-  # (mutual trust - each needs the others' desktop key already authorized).
-  'fluitzwaan',
-  'dell_laptop',
-  'framework16',
 ]
 ssh_checks.each do |host_alias|
   control "ssh works for #{host_alias}" do
