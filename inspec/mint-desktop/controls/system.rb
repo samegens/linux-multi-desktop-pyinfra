@@ -167,6 +167,15 @@ control "Super+L locks the screen instead of toggling Looking Glass" do
   end
 end
 
+control "the top-left screen corner does not open KDE's overview" do
+  tag :system
+  only_if('this is a KDE Plasma host') { command('plasmashell').exist? }
+  kwinrc = "/home/#{username}/.config/kwinrc"
+  describe command("kreadconfig6 --file #{kwinrc} --group Effect-overview --key BorderActivate") do
+    its('stdout.strip') { should eq '9' }
+  end
+end
+
 # Config files
 
 control "go PATH script is in place" do

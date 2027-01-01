@@ -117,6 +117,9 @@ own; on Fedora, dnf's Provides matching makes legacy package "docker" falsely ma
 installed docker-ce, so the old-package cleanup is gated behind "docker not yet installed"), `k3s`
 (developer/k3s-experiment-station goal), `dotnet` (.NET SDK + PowerShell), `claude_code`.
 
+Verified on Fedora only, `mint_vm` still to do (see TODO.md): `hot_corners` (disables KDE's overview
+hot corner).
+
 **Next up**, one module + Inspec control at a time via the dev loop above — verify Fedora
 immediately after Mint each time, don't leave a module Mint-only: `nodejs`,
 `desktop` placeholder.

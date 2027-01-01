@@ -57,8 +57,9 @@ wrapper scripts — all verified
 idempotent on both Mint (`mint_vm` test VM) and Fedora (`localhost`).
 
 Desktop-environment content covers panel-pinning (`pyinfra/panel_pin.py`, called from
-`ghostty.py`, `vscode.py`, `doublecmd.py`, `obsidian.py`, `keepassxc.py`, `betterbird.py`) and
-binding Super+L to lock the screen (`pyinfra/modules/lock_screen.py`), dispatched on an
+`ghostty.py`, `vscode.py`, `doublecmd.py`, `obsidian.py`, `keepassxc.py`, `betterbird.py`),
+binding Super+L to lock the screen (`pyinfra/modules/lock_screen.py`) and disabling KDE's overview
+hot corner (`pyinfra/modules/hot_corners.py`), dispatched on an
 autodetected `desktop_env.DesktopEnvironment` (KDE Plasma and Cinnamon only).
 
 Still to come, same lean-core list, one module + Inspec control at a time: Node.js,
