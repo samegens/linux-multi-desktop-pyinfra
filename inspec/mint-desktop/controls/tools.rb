@@ -321,7 +321,7 @@ end
 
 control "vscode is pinned to the panel" do
   tag :tools
-  describe panel_pin('code.desktop', input('username')) do
+  describe panel_pin('com.microsoft.VSCode.desktop', input('username')) do
     it { should be_pinned }
   end
 end

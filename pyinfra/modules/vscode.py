@@ -17,7 +17,7 @@ from panel_pin import pin_to_panel
 
 import dbus_session
 
-VSCODE_DESKTOP_FILE_ID = "code.desktop"
+VSCODE_DESKTOP_FILE_ID = "com.microsoft.VSCode.desktop"
 
 DNF_GPG_KEY_URL = "https://packages.microsoft.com/yumrepos/vscode/repodata/repomd.xml.key"
 DNF_GPG_KEY_PATH = "/etc/pki/rpm-gpg/microsoft-vscode.asc"
