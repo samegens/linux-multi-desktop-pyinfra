@@ -265,7 +265,7 @@ ssh_simple_auth_checks = {
   'github.com' => /successfully authenticated/,
   'github.com-blauwe-lucht' => /successfully authenticated/,
 # broken, fix later  'github_adopteerregenwoud' => /successfully authenticated/,
-  'gitlab.com' => /Welcome to GitLab/,
+# uncomment when actively using GitLab again  'gitlab.com' => /Welcome to GitLab/,
 }
 ssh_simple_auth_checks.each do |host_alias, expected_output|
   control "ssh key auth works for #{host_alias}" do
