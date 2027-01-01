@@ -93,6 +93,21 @@ def _remove_legacy_dnf_dotnet():
         case _:
             assert_never(pm)
 
+def _install_openssl3():
+    """.NET aborts on first crypto use without an OpenSSL version it supports. Fedora's default
+    OpenSSL 4 only provides libssl.so.4, which Microsoft's builds don't look for."""
+    pm = pkgmgr.get_package_manager()
+    match pm:
+        case PackageManager.DNF:
+            dnf.packages(
+                name="Install OpenSSL 3 libraries for .NET",
+                packages=["openssl3-libs"],
+            )
+        case PackageManager.APT:
+            pass
+        case _:
+            assert_never(pm)
+
 # Channels whose runtime (not the full SDK) is installed side-by-side with the pinned SDK
 # version, so csproj files targeting older/EOL TargetFrameworks can still run - see module
 # docstring. Starts at net7.0 (oldest TFM this repo's projects still target); 10.0 is included
@@ -184,5 +199,10 @@ def deploy_dotnet():
 def deploy_powershell():
     _install_powershell(host.data.powershell_version)
 
+@deploy("Install .NET system libraries")
+def deploy_dotnet_system_libraries():
+    _install_openssl3()
+
+deploy_dotnet_system_libraries()
 deploy_dotnet()
 deploy_powershell()

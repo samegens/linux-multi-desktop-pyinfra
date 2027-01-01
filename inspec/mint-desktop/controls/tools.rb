@@ -393,6 +393,15 @@ control "powershell can run a hello world script" do
   end
 end
 
+# .NET loads OpenSSL only when crypto is used, so a missing libssl goes unnoticed until then.
+control "powershell can use cryptography" do
+  tag :tools
+  describe command("pwsh -NoProfile -Command \"[Security.Cryptography.SHA256]::HashData([byte[]](1)).Length\"") do
+    its('exit_status') { should eq 0 }
+    its('stdout') { should match /^32$/ }
+  end
+end
+
 control "go is installed and working" do
   tag :tools
   describe file('/usr/local/go/bin/go') do

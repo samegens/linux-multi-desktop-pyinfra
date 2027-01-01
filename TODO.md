@@ -36,6 +36,7 @@ repeated twice - unrelated to any in-progress work at the time, just surfaced al
 
 - `hot_corners` - must do nothing on Cinnamon.
 - `python_venv` - the rebuild of broken venvs.
+- `dotnet` - must not install OpenSSL 3; the "powershell can use cryptography" control must pass.
 
 ## Planned: configure the Raspberry Pis with pyinfra
 
