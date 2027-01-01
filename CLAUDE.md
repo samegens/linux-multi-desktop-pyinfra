@@ -94,7 +94,7 @@ assumed — see gotchas).
 ## Current status
 
 README.md's **Scope** section is the source of truth for ported vs. deferred — keep it in sync.
-Open to-dos: [TODO.md](TODO.md).
+Open to-dos: [TODO.md](TODO.md). Decisions: [decisions.md](decisions.md).
 Done and verified (idempotent + Inspec-covered, both Mint and Fedora): `base`, `git`, `ssh`,
 `bashrc`, `starship`, `go` (+ golangci-lint), `rust`, `vscode` (editor, extensions, config files - PowerShell/.NET
 SDK deliberately excluded, see `pyinfra/modules/vscode.py`'s docstring for the Fedora/Microsoft

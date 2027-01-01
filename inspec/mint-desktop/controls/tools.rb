@@ -223,6 +223,14 @@ control "detect-secrets is installed in the pyinfra-latest venv" do
   end
 end
 
+control "pyinfra is installed in the ansible-latest venv" do
+  tag :tools
+  username = input('username')
+  describe command("/home/#{username}/python3-venv/ansible-latest/bin/pyinfra --version") do
+    its('exit_status') { should eq 0 }
+  end
+end
+
 # Kubernetes tools
 
 control "k3s is installed and working" do

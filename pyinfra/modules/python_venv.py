@@ -14,17 +14,47 @@ mechanism now lives.
 
 from pyinfra.context import host
 from pyinfra.api.deploy import deploy # pyright: ignore[reportUnknownVariableType]
-from pyinfra.operations import files, pip
+from pyinfra.facts.server import Command
+from pyinfra.operations import files, pip, server
 
 import pkgmgr
 
 VENVS: dict[str, list[str]] = {
     "pyinfra-latest": ["pyinfra", "privy", "detect-secrets"],
-    "ansible-latest": ["ansible", "ansible-lint", "librouteros", "detect-secrets", "passlib"],
+    # homeserverconfig's update-servers.sh runs pyinfra from this venv, with an inventory that
+    # imports ansible.
+    "ansible-latest": [
+        "ansible", "ansible-lint", "librouteros", "detect-secrets", "passlib", "pyinfra",
+    ],
     "blauwe-lucht-rpa": ["rpa", "gspread", "oauth2client", "reportlab", "pypdf"],
     # Since homedisplay is running an old Raspbian, it needs an old version of Ansible.
     "ansible-homedisplay": ["ansible==9.13.0", "passlib"],
 }
+
+def _is_venv_broken(venv_path: str, username: str) -> bool:
+    result = host.get_fact( # pyright: ignore[reportUnknownMemberType]
+        Command,
+        command=(
+            f"test -f {venv_path}/bin/activate "
+            f"&& ! {venv_path}/bin/python -m pip --version >/dev/null 2>&1 "
+            "&& echo broken || true"
+        ),
+        _sudo_user=username,
+    )
+    return result == "broken"
+
+def _rebuild_broken_venv(venv_name: str, venv_path: str, username: str):
+    """A minor upgrade of the system Python breaks existing venvs: their packages stay in the old
+    version's lib/python3.X directory. pip.packages only checks that bin/activate exists, then
+    crashes on the broken pip."""
+    if not _is_venv_broken(venv_path, username):
+        return
+
+    server.shell( # pyright: ignore[reportUnknownMemberType]
+        name=f"Rebuild broken {venv_name} venv",
+        commands=[f"python3 -m venv --clear {venv_path}"],
+        _sudo_user=username,
+    )
 
 @deploy("Python virtualenvs")
 def deploy_python_venv():
@@ -41,10 +71,12 @@ def deploy_python_venv():
     )
 
     for venv_name, packages in VENVS.items():
+        venv_path = f"/home/{username}/python3-venv/{venv_name}"
+        _rebuild_broken_venv(venv_name, venv_path, username)
         pip.packages( # pyright: ignore[reportUnknownMemberType]
             name=f"Install {venv_name} venv packages",
             packages=packages,
-            virtualenv=f"/home/{username}/python3-venv/{venv_name}",
+            virtualenv=venv_path,
             virtualenv_kwargs={"venv": True, "python": "python3"},
             _sudo_user=username,
         )
