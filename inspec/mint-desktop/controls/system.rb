@@ -58,6 +58,16 @@ control "homeserver-public NFS share is mounted and accessible" do
   end
 end
 
+control "homeserver-public NFS share mounts on demand and fails instead of hanging" do
+  tag :system
+  describe command('systemctl is-active "$(systemd-escape -p --suffix=automount /mnt/homeserver-public)"') do
+    its('stdout') { should eq "active\n" }
+  end
+  describe command('ls /mnt/homeserver-public >/dev/null && findmnt -n -t nfs,nfs4 -o OPTIONS /mnt/homeserver-public') do
+    its('stdout') { should match(/(^|,)soft(,|$)/) }
+  end
+end
+
 control "homeserver-public NFS share is in fstab" do
   tag :system
   describe file('/etc/fstab') do
